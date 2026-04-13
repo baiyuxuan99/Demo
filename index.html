@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生壹健康数字化平台DEMO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#06b6d4',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fa fa-heartbeat text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-dark">生壹健康</span>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-gray-600 mr-4">数字化平台DEMO</span>
+                    <span class="text-sm text-gray-500">2026.05.08</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 快速导航 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-wrap gap-2">
+            <a href="#employee" class="bg-primary text-white px-4 py-2 rounded-lg">员工侧</a>
+            <a href="#enterprise" class="bg-green-500 text-white px-4 py-2 rounded-lg">企业侧</a>
+            <a href="#doctor" class="bg-purple-500 text-white px-4 py-2 rounded-lg">医生侧</a>
+            <a href="#operation" class="bg-warning text-white px-4 py-2 rounded-lg">运营侧</a>
+            <a href="#other" class="bg-gray-500 text-white px-4 py-2 rounded-lg">其他补充</a>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        
+        <!-- ========================================== -->
+        <!-- 员工侧内容 -->
+        <!-- ========================================== -->
+        <div id="employee" class="mb-12">
+            <h2 class="text-2xl font-bold text-dark mb-6 flex items-center">
+                <i class="fa fa-users text-primary mr-3"></i>员工侧功能
+            </h2>
+            
+            <!-- 1. 普通员工健康档案 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">1. 普通员工健康档案</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="font-medium mb-3 text-gray-700">个人基本信息</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">姓名：</span>
+                                <span class="font-medium">张明</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">性别：</span>
+                                <span class="font-medium">男</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">年龄：</span>
+                                <span class="font-medium">35岁</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">所属企业：</span>
+                                <span class="font-medium">无锡XX制造有限公司</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">服务档位：</span>
+                                <span class="font-medium bg-blue-100 text-blue-800 px-2 py-0.5 rounded">KA基础档</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-medium mb-3 text-gray-700">最新健康概览</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <span class="text-3xl font-bold text-danger mr-3">70</span>
+                                <div>
+                                    <div class="text-gray-600">综合健康评分</div>
+                                    <div class="text-sm text-gray-500">良好</div>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center">
+                                    <span class="w-3 h-3 bg-danger rounded-full mr-2"></span>
+                                    <span>高风险：高血压、高血脂</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-3 h-3 bg-warning rounded-full mr-2"></span>
+                                    <span>关注：脂肪肝</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 健康咨询闭环 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">2. 健康咨询闭环</h3>
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">咨询医生：</span>
+                                <span class="font-medium">王医生（全科）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">咨询时间：</span>
+                                <span class="font-medium">2026.05.08 14:30</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">患者：</span>
+                                <span class="font-medium">张明</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">状态：</span>
+                                <span class="font-medium bg-green-100 text-green-800 px-2 py-0.5 rounded">已完成</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <span class="font-medium">AI自动生成随访任务：</span>
+                        <div class="bg-green-50 p-3 rounded-lg mt-2">
+                            <ul class="space-y-1 text-sm">
+                                <li><i class="fa fa-check text-success mr-2"></i>2026.05.15 血压随访提醒（已自动添加至日历）</li>
+                                <li><i class="fa fa-check text-success mr-2"></i>2026.06.08 月度健康评估提醒</li>
+                                <li><i class="fa fa-check text-success mr-2"></i>2026.08.08 复查提醒</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 高管专属健康档案 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">3. 高管专属健康档案</h3>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">
+                        <i class="fa fa-star mr-1"></i>VIP会员
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">姓名：</span>
+                                <span class="font-medium">李强</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">职位：</span>
+                                <span class="font-medium">总经理</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">专属康养管家：</span>
+                                <span class="font-medium">王管家</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">24小时热线：</span>
+                                <span class="font-medium text-primary">400-XXXX-888</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center">
+                            <span class="text-3xl font-bold text-warning mr-3">78</span>
+                            <div>
+                                <div class="text-gray-600">综合健康评分</div>
+                                <div class="text-sm text-gray-500">良好</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-primary">8/12</div>
+                        <div class="text-xs text-gray-600">无锡VIP陪诊</div>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-success">3/4</div>
+                        <div class="text-xs text-gray-600">上海异地绿通</div>
+                    </div>
+                    <div class="bg-purple-50 p-3 rounded-lg text-center">
+                        <div class="text-xl font-bold text-purple-600">1/2</div>
+                        <div class="text-xs text-gray-600">专家会诊</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 高管陪诊服务 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">4. 高管陪诊服务闭环</h3>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">进行中</span>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute left-3 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+                    <div class="space-y-6">
+                        <div class="relative">
+                            <div class="absolute -left-6 top-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                <i class="fa fa-check text-white text-xs"></i>
+                            </div>
+                            <div class="font-medium">服务预约成功</div>
+                            <div class="text-sm text-gray-500">2026.05.08 15:30</div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-6 top-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                <i class="fa fa-check text-white text-xs"></i>
+                            </div>
+                            <div class="font-medium">专家号预约成功</div>
+                            <div class="text-sm text-gray-500">2026.05.08 16:00</div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-6 top-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                <i class="fa fa-check text-white text-xs"></i>
+                            </div>
+                            <div class="font-medium">检查加急预约成功</div>
+                            <div class="text-sm text-gray-500">2026.05.08 16:30</div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-6 top-1 w-6 h-6 bg-primary rounded-full animate-pulse flex items-center justify-center">
+                                <i class="fa fa-clock-o text-white text-xs"></i>
+                            </div>
+                            <div class="font-medium">陪诊人员等候</div>
+                            <div class="text-sm text-gray-500">2026.05.10 08:30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 高管照护服务 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">5. 高管照护服务</h3>
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">进行中</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                    <div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">服务对象：</span>
+                                <span class="font-medium">王女士（李强母亲）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">服务时间：</span>
+                                <span class="font-medium">2026.05.01-05.30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">诊断：</span>
+                                <span class="font-medium">膝关节置换术后</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">专属医生：</span>
+                                <span class="font-medium">张医生（外科）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">专属护士：</span>
+                                <span class="font-medium">李护士</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">专属护工：</span>
+                                <span class="font-medium">陈护工</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 慢病管理服务 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">6. 慢病管理服务</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">管理类型：</span>
+                                <span class="font-medium">高血压管理计划</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">当前阶段：</span>
+                                <span class="font-medium bg-green-100 text-green-800 px-2 py-0.5 rounded">生活方式干预</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">剩余周期：</span>
+                                <span class="font-medium">2个月12天</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <canvas id="chronicBpChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 企业侧内容 -->
+        <!-- ========================================== -->
+        <div id="enterprise" class="mb-12">
+            <h2 class="text-2xl font-bold text-dark mb-6 flex items-center">
+                <i class="fa fa-building text-green-500 mr-3"></i>企业侧功能
+            </h2>
+            
+            <!-- 1. 企业健康Dashboard -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">1. 企业健康Dashboard</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-primary mb-1">72</div>
+                        <div class="text-sm text-gray-600">平均健康评分</div>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-danger mb-1">120</div>
+                        <div class="text-sm text-gray-600">高风险员工</div>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-warning mb-1">360</div>
+                        <div class="text-sm text-gray-600">关注风险员工</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-success mb-1">720</div>
+                        <div class="text-sm text-gray-600">健康员工</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <canvas id="riskDistributionChart" height="200"></canvas>
+                    </div>
+                    <div>
+                        <canvas id="serviceUsageChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 企业健康风险报告 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">2. 企业健康风险报告</h3>
+                <div class="text-center mb-4">
+                    <h4 class="font-medium">2026年第一季度企业健康风险报告</h4>
+                    <div class="text-sm text-gray-500">无锡XX制造有限公司 | 1200名员工</div>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                    <p class="text-gray-700">
+                        本季度企业员工整体健康状况一般，平均健康评分72分。主要健康风险为高血压、高血脂、脂肪肝和颈椎/腰椎疾病，与制造业员工工作特点高度相关。
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <div class="border border-gray-200 p-3 rounded-lg">
+                        <span class="font-medium">高血压（15%）：</span>
+                        <span class="text-sm text-gray-700">40岁以上员工患病率25%，主要危险因素：高盐饮食、工作压力</span>
+                    </div>
+                    <div class="border border-gray-200 p-3 rounded-lg">
+                        <span class="font-medium">高血脂（20%）：</span>
+                        <span class="text-sm text-gray-700">男性患病率23%，主要危险因素：高脂饮食、肥胖</span>
+                    </div>
+                    <div class="border border-gray-200 p-3 rounded-lg">
+                        <span class="font-medium">颈椎/腰椎疾病（18%）：</span>
+                        <span class="text-sm text-gray-700">流水线员工患病率25%，主要危险因素：长期保持同一姿势</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 医生侧内容 -->
+        <!-- ========================================== -->
+        <div id="doctor" class="mb-12">
+            <h2 class="text-2xl font-bold text-dark mb-6 flex items-center">
+                <i class="fa fa-user-md text-purple-500 mr-3"></i>医生侧功能
+            </h2>
+            
+            <!-- 1. 医生日常Dashboard -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">1. 医生日常Dashboard</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium mb-3">今日待办事项</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center p-2 bg-green-50 rounded">
+                                <i class="fa fa-check text-success mr-2"></i>
+                                <span class="text-sm">09:00 查看AI健康预警（12条）</span>
+                            </div>
+                            <div class="flex items-center p-2 bg-green-50 rounded">
+                                <i class="fa fa-check text-success mr-2"></i>
+                                <span class="text-sm">10:00 审核慢病随访记录（8条）</span>
+                            </div>
+                            <div class="flex items-center p-2 bg-blue-50 rounded">
+                                <i class="fa fa-clock-o text-primary mr-2"></i>
+                                <span class="text-sm">14:00 预约咨询：张明（高血压随访）</span>
+                            </div>
+                            <div class="flex items-center p-2 bg-blue-50 rounded">
+                                <i class="fa fa-clock-o text-primary mr-2"></i>
+                                <span class="text-sm">16:00 企业健康讲座：高血压防治</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-medium mb-3">AI健康预警</h4>
+                        <div class="space-y-2">
+                            <div class="p-2 bg-red-50 rounded border-l-2 border-danger">
+                                <span class="text-xs text-danger">高风险：</span>
+                                <span class="text-sm">刘XX 血压165/105mmHg，需立即联系</span>
+                            </div>
+                            <div class="p-2 bg-red-50 rounded border-l-2 border-danger">
+                                <span class="text-xs text-danger">高风险：</span>
+                                <span class="text-sm">陈XX 血糖11.2mmol/L，建议就医</span>
+                            </div>
+                            <div class="p-2 bg-yellow-50 rounded border-l-2 border-warning">
+                                <span class="text-xs text-warning">关注：</span>
+                                <span class="text-sm">王XX 体重增加2kg，BMI 28.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 咨询服务范例 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">2. 咨询服务范例</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">患者：</span>
+                                <span class="font-medium">张明</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">咨询类型：</span>
+                                <span class="font-medium">驻场线下咨询</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">血压：</span>
+                                <span class="font-medium">142/93mmHg</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-blue-50 p-3 rounded">
+                            <div class="text-xs text-gray-500 mb-1">AI辅助诊断建议：</div>
+                            <ul class="list-disc pl-4 space-y-1 text-sm">
+                                <li>诊断：原发性高血压1级</li>
+                                <li>建议：生活方式干预，1个月后复查</li>
+                                <li>暂不推荐药物治疗</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. AI健康预警中心 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">3. AI健康预警中心</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-red-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-danger mb-1">3</div>
+                        <div class="text-sm text-gray-600">高风险预警</div>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-warning mb-1">9</div>
+                        <div class="text-sm text-gray-600">关注预警</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-success mb-1">0</div>
+                        <div class="text-sm text-gray-600">已处理预警</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 运营侧内容 -->
+        <!-- ========================================== -->
+        <div id="operation" class="mb-12">
+            <h2 class="text-2xl font-bold text-dark mb-6 flex items-center">
+                <i class="fa fa-tachometer text-warning mr-3"></i>运营侧功能
+            </h2>
+            
+            <!-- 1. 日常运营Dashboard -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">1. 日常运营Dashboard</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-primary mb-1">120</div>
+                        <div class="text-sm text-gray-600">今日服务人数</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-success mb-1">36</div>
+                        <div class="text-sm text-gray-600">今日订单数</div>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-warning mb-1">¥12,800</div>
+                        <div class="text-sm text-gray-600">今日营收</div>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-danger mb-1">0</div>
+                        <div class="text-sm text-gray-600">待处理投诉</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium mb-2">KA客户营收排名</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between p-2 bg-blue-50 rounded">
+                                <span>无锡XX金融有限公司</span>
+                                <span>180万/年</span>
+                            </div>
+                            <div class="flex justify-between p-2 bg-blue-50 rounded">
+                                <span>无锡XX科技有限公司</span>
+                                <span>150万/年</span>
+                            </div>
+                            <div class="flex justify-between p-2 bg-blue-50 rounded">
+                                <span>无锡XX制造有限公司</span>
+                                <span>120万/年</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <canvas id="revenueChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 人员排班管理 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">2. 人员排班管理</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">人员</th>
+                                <th class="px-4 py-2 text-center text-xs font-medium text-gray-500">周一</th>
+                                <th class="px-4 py-2 text-center text-xs font-medium text-gray-500">周二</th>
+                                <th class="px-4 py-2 text-center text-xs font-medium text-gray-500">周三</th>
+                                <th class="px-4 py-2 text-center text-xs font-medium text-gray-500">周四</th>
+                                <th class="px-4 py-2 text-center text-xs font-medium text-gray-500">周五</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-2">王医生（全科）</td>
+                                <td class="px-4 py-2 text-center"><span class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded text-xs">XX制造</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-gray-100 text-gray-500 px-1 py-0.5 rounded text-xs">休息</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded text-xs">XX制造</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-gray-100 text-gray-500 px-1 py-0.5 rounded text-xs">休息</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-blue-100 text-blue-800 px-1 py-0.5 rounded text-xs">XX制造</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2">李医生（内科）</td>
+                                <td class="px-4 py-2 text-center"><span class="bg-gray-100 text-gray-500 px-1 py-0.5 rounded text-xs">休息</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-green-100 text-green-800 px-1 py-0.5 rounded text-xs">XX科技</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-gray-100 text-gray-500 px-1 py-0.5 rounded text-xs">休息</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-green-100 text-green-800 px-1 py-0.5 rounded text-xs">XX科技</span></td>
+                                <td class="px-4 py-2 text-center"><span class="bg-gray-100 text-gray-500 px-1 py-0.5 rounded text-xs">休息</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. 订单管理 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">3. 订单管理</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">订单号</th>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">客户</th>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">服务类型</th>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">金额</th>
+                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">状态</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-2 text-sm">ORD20260510001</td>
+                                <td class="px-4 py-2 text-sm">李强（XX制造）</td>
+                                <td class="px-4 py-2 text-sm">VIP陪诊</td>
+                                <td class="px-4 py-2 text-sm">¥880</td>
+                                <td class="px-4 py-2"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs">进行中</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 text-sm">ORD20260508002</td>
+                                <td class="px-4 py-2 text-sm">王女士（XX制造）</td>
+                                <td class="px-4 py-2 text-sm">高端照护</td>
+                                <td class="px-4 py-2 text-sm">¥16,800</td>
+                                <td class="px-4 py-2"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs">进行中</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 text-sm">ORD20260508003</td>
+                                <td class="px-4 py-2 text-sm">张明（XX制造）</td>
+                                <td class="px-4 py-2 text-sm">慢病随访</td>
+                                <td class="px-4 py-2 text-sm">¥0</td>
+                                <td class="px-4 py-2"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs">已完成</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 其他补充内容 -->
+        <!-- ========================================== -->
+        <div id="other" class="mb-12">
+            <h2 class="text-2xl font-bold text-dark mb-6 flex items-center">
+                <i class="fa fa-robot text-gray-500 mr-3"></i>其他补充功能
+            </h2>
+            
+            <!-- 1. AI健康风险评估报告 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">1. AI健康风险评估报告</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <canvas id="healthScoreChart" height="250"></canvas>
+                    </div>
+                    <div>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-red-50 rounded border-l-2 border-danger">
+                                <div class="font-medium text-danger">高血压风险：高</div>
+                                <div class="text-sm">未来5年发病概率：25%</div>
+                            </div>
+                            <div class="p-3 bg-red-50 rounded border-l-2 border-danger">
+                                <div class="font-medium text-danger">高血脂风险：高</div>
+                                <div class="text-sm">未来5年发病概率：20%</div>
+                            </div>
+                            <div class="p-3 bg-yellow-50 rounded border-l-2 border-warning">
+                                <div class="font-medium text-warning">脂肪肝风险：中</div>
+                                <div class="text-sm">未来5年发病概率：15%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. AI随访机器人 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">2. AI随访机器人</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <canvas id="followupChart" height="200"></canvas>
+                    </div>
+                    <div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>今日随访任务</span>
+                                <span class="font-medium">45</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>已完成随访</span>
+                                <span class="font-medium">42</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>待人工干预</span>
+                                <span class="font-medium">3</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>随访完成率</span>
+                                <span class="font-medium">93%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 小程序模拟 -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">3. 小程序界面模拟</h3>
+                <div class="flex justify-center gap-8">
+                    <!-- 普通版 -->
+                    <div class="w-72 bg-white rounded-3xl shadow-xl overflow-hidden border-8 border-gray-800">
+                        <div class="bg-gray-800 text-white text-xs px-4 py-1 flex justify-between">
+                            <span>9:41</span>
+                            <div class="flex items-center">
+                                <i class="fa fa-signal mr-1"></i>
+                                <i class="fa fa-wifi mr-1"></i>
+                                <i class="fa fa-battery-full"></i>
+                            </div>
+                        </div>
+                        <div class="bg-primary text-white p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="flex items-center">
+                                    <i class="fa fa-heartbeat text-xl mr-2"></i>
+                                    <span class="text-lg font-bold">生壹健康</span>
+                                </div>
+                            </div>
+                            <div class="text-base">欢迎您，张明</div>
+                            <div class="text-xs opacity-80">无锡XX制造有限公司</div>
+                        </div>
+                        <div class="px-3 py-2">
+                            <div class="bg-white rounded-lg p-3 shadow-sm">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-danger mr-2">70</span>
+                                    <div>
+                                        <div class="text-sm">综合健康评分</div>
+                                        <div class="text-xs text-gray-500">良好</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 mt-3">
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-calendar text-primary"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">预约咨询</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-comments text-success"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">线上咨询</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-heartbeat text-warning"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">记录数据</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-file-text text-purple-600"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">查看报告</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- VIP版 -->
+                    <div class="w-72 bg-white rounded-3xl shadow-xl overflow-hidden border-8 border-gray-800">
+                        <div class="bg-gray-800 text-white text-xs px-4 py-1 flex justify-between">
+                            <span>9:41</span>
+                            <div class="flex items-center">
+                                <i class="fa fa-signal mr-1"></i>
+                                <i class="fa fa-wifi mr-1"></i>
+                                <i class="fa fa-battery-full"></i>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="flex items-center">
+                                    <i class="fa fa-heartbeat text-xl mr-2"></i>
+                                    <span class="text-lg font-bold">生壹健康</span>
+                                </div>
+                                <div class="bg-white/20 px-2 py-0.5 rounded-full text-xs">VIP</div>
+                            </div>
+                            <div class="text-base">欢迎您，李强总</div>
+                            <div class="text-xs opacity-80">无锡XX制造有限公司</div>
+                        </div>
+                        <div class="px-3 py-2">
+                            <div class="bg-white rounded-lg p-3 shadow-sm">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-warning mr-2">78</span>
+                                    <div>
+                                        <div class="text-sm">综合健康评分</div>
+                                        <div class="text-xs text-gray-500">良好</div>
+                                    </div>
+                                </div>
+                                <div class="bg-yellow-50 p-2 rounded mt-2">
+                                    <div class="text-xs font-medium">专属康养管家：王管家</div>
+                                    <button class="bg-danger text-white px-2 py-0.5 rounded-full text-xs mt-1">一键呼叫</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mt-3">
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-calendar text-white"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">预约陪诊</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-success rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-plane text-white"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">上海绿通</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center mx-auto">
+                                        <i class="fa fa-user-md text-white"></i>
+                                    </div>
+                                    <div class="text-xs mt-1">专家会诊</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后初始化图表
+        window.addEventListener('load', () => {
+            // 慢病血压趋势
+            const chronicBpCtx = document.getElementById('chronicBpChart');
+            if (chronicBpCtx) {
+                new Chart(chronicBpCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['4.20', '4.25', '4.30', '5.5', '5.8'],
+                        datasets: [{
+                            label: '收缩压',
+                            data: [155, 145, 143, 142, 138],
+                            borderColor: '#ef4444'
+                        }, {
+                            label: '舒张压',
+                            data: [100, 95, 94, 93, 90],
+                            borderColor: '#3b82f6'
+                        }]
+                    }
+                });
+            }
+
+            // 健康风险分布
+            const riskCtx = document.getElementById('riskDistributionChart');
+            if (riskCtx) {
+                new Chart(riskCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['高血压', '高血脂', '脂肪肝', '颈椎疾病', '糖尿病', '其他'],
+                        datasets: [{
+                            data: [15, 20, 12.5, 18, 3, 5],
+                            backgroundColor: ['#ef4444', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#6b7280']
+                        }]
+                    }
+                });
+            }
+
+            // 服务使用情况
+            const serviceCtx = document.getElementById('serviceUsageChart');
+            if (serviceCtx) {
+                new Chart(serviceCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['驻场咨询', '线上咨询', '陪诊', '慢病管理', '讲座'],
+                        datasets: [{
+                            label: '累计人次',
+                            data: [1200, 800, 60, 360, 800],
+                            backgroundColor: '#0ea5e9'
+                        }]
+                    }
+                });
+            }
+
+            // 营收占比
+            const revenueCtx = document.getElementById('revenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['基础包', 'VIP陪诊', '高端照护', '慢病管理'],
+                        datasets: [{
+                            data: [55, 25, 15, 5],
+                            backgroundColor: ['#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6']
+                        }]
+                    }
+                });
+            }
+
+            // 健康评分雷达图
+            const healthScoreCtx = document.getElementById('healthScoreChart');
+            if (healthScoreCtx) {
+                new Chart(healthScoreCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['心血管', '代谢', '骨骼', '心理', '呼吸', '消化'],
+                        datasets: [{
+                            label: '您的评分',
+                            data: [65, 68, 75, 80, 85, 78],
+                            borderColor: '#0ea5e9'
+                        }, {
+                            label: '同龄平均',
+                            data: [70, 72, 70, 75, 80, 75],
+                            borderColor: '#6b7280'
+                        }]
+                    }
+                });
+            }
+
+            // 随访效率对比
+            const followupCtx = document.getElementById('followupChart');
+            if (followupCtx) {
+                new Chart(followupCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['每日任务数', '成本/任务'],
+                        datasets: [{
+                            label: '人工随访',
+                            data: [20, 5],
+                            backgroundColor: '#f59e0b'
+                        }, {
+                            label: 'AI随访',
+                            data: [100, 0.5],
+                            backgroundColor: '#0ea5e9'
+                        }]
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
